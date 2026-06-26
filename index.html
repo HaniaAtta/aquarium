@@ -5,17 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>AquaWorld — City Aquarium</title>
 
-  <!-- ✅ PASTE YOUR MICROSOFT CLARITY SCRIPT HERE (inside <head>) -->
-  <!--
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "YOUR-PROJECT-ID");
-  </script>
-  -->
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
@@ -34,46 +23,23 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--deep);
-      color: var(--white);
-      overflow-x: hidden;
-    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--deep); color: var(--white); overflow-x: hidden; }
 
     /* ─── NAV ─── */
     nav {
       position: fixed; top: 0; width: 100%; z-index: 999;
-      background: rgba(6,21,40,0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(6,21,40,0.92); backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(23,195,178,0.2);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 5%;
     }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem; font-weight: 900;
-      color: var(--aqua);
-      padding: 1rem 0;
-      text-decoration: none;
-    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--aqua); padding: 1rem 0; text-decoration: none; }
     .nav-logo span { color: var(--gold); }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--text-light); text-decoration: none;
-      font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase;
-      transition: color 0.3s;
-    }
+    .nav-links a { color: var(--text-light); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.3s; }
     .nav-links a:hover { color: var(--aqua); }
-    .nav-cta {
-      background: var(--aqua); color: var(--deep) !important;
-      padding: 0.5rem 1.2rem; border-radius: 50px;
-      font-weight: 500 !important;
-      transition: background 0.3s !important;
-    }
+    .nav-cta { background: var(--aqua); color: var(--deep) !important; padding: 0.5rem 1.2rem; border-radius: 50px; font-weight: 500 !important; transition: background 0.3s !important; }
     .nav-cta:hover { background: var(--foam) !important; color: var(--ocean) !important; }
 
     /* ─── HERO ─── */
@@ -85,152 +51,60 @@
       position: relative; overflow: hidden;
     }
     .bubbles { position: absolute; inset: 0; pointer-events: none; }
-    .bubble {
-      position: absolute; border-radius: 50%;
-      background: rgba(23,195,178,0.08);
-      border: 1px solid rgba(23,195,178,0.15);
-      animation: rise linear infinite;
-    }
+    .bubble { position: absolute; border-radius: 50%; background: rgba(23,195,178,0.08); border: 1px solid rgba(23,195,178,0.15); animation: rise linear infinite; }
     @keyframes rise {
       0%   { transform: translateY(100vh) scale(0.5); opacity: 0; }
       10%  { opacity: 1; }
       90%  { opacity: 0.6; }
       100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
     }
-    .hero-tag {
-      display: inline-block;
-      background: rgba(23,195,178,0.15); border: 1px solid var(--aqua);
-      color: var(--aqua); font-size: 0.78rem; letter-spacing: 0.15em;
-      text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 50px;
-      margin-bottom: 1.5rem;
-    }
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3rem, 8vw, 6.5rem);
-      font-weight: 900; line-height: 1.05;
-      background: linear-gradient(135deg, var(--white) 30%, var(--aqua));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text; margin-bottom: 1.5rem;
-    }
-    .hero-sub {
-      font-size: 1.15rem; color: var(--text-light);
-      max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem;
-    }
+    .hero-tag { display: inline-block; background: rgba(23,195,178,0.15); border: 1px solid var(--aqua); color: var(--aqua); font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1.5rem; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 900; line-height: 1.05; background: linear-gradient(135deg, var(--white) 30%, var(--aqua)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1.5rem; }
+    .hero-sub { font-size: 1.15rem; color: var(--text-light); max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem; }
     .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-    .btn-primary {
-      background: var(--aqua); color: var(--deep);
-      padding: 0.9rem 2.2rem; border-radius: 50px;
-      font-weight: 500; font-size: 1rem;
-      text-decoration: none; border: none; cursor: pointer;
-      transition: all 0.3s;
-    }
+    .btn-primary { background: var(--aqua); color: var(--deep); padding: 0.9rem 2.2rem; border-radius: 50px; font-weight: 500; font-size: 1rem; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; }
     .btn-primary:hover { background: var(--foam); transform: translateY(-2px); }
-    .btn-outline {
-      border: 1.5px solid var(--aqua); color: var(--aqua);
-      padding: 0.9rem 2.2rem; border-radius: 50px;
-      font-weight: 500; font-size: 1rem;
-      text-decoration: none; background: transparent; cursor: pointer;
-      transition: all 0.3s;
-    }
+    .btn-outline { border: 1.5px solid var(--aqua); color: var(--aqua); padding: 0.9rem 2.2rem; border-radius: 50px; font-weight: 500; font-size: 1rem; text-decoration: none; background: transparent; cursor: pointer; transition: all 0.3s; }
     .btn-outline:hover { background: rgba(23,195,178,0.1); }
-    .hero-stats {
-      display: flex; gap: 3rem; margin-top: 4rem;
-      flex-wrap: wrap; justify-content: center;
-    }
+    .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap; justify-content: center; }
     .stat { text-align: center; }
-    .stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.2rem; font-weight: 700; color: var(--aqua);
-    }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--aqua); }
     .stat-label { font-size: 0.82rem; color: var(--text-light); letter-spacing: 0.05em; }
 
     /* ─── SECTION SHARED ─── */
     section { padding: 5rem 5%; }
-    .section-tag {
-      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--aqua); margin-bottom: 0.5rem;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700;
-      line-height: 1.2; margin-bottom: 1rem;
-    }
-    .section-sub {
-      color: var(--text-light); max-width: 580px; line-height: 1.7; font-size: 1rem;
-      margin-bottom: 3rem;
-    }
+    .section-tag { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--aqua); margin-bottom: 0.5rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+    .section-sub { color: var(--text-light); max-width: 580px; line-height: 1.7; font-size: 1rem; margin-bottom: 3rem; }
 
     /* ─── EXHIBITS ─── */
     #exhibits { background: var(--ocean); }
-    .exhibits-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-    .exhibit-card {
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(23,195,178,0.15);
-      border-radius: 16px; overflow: hidden; cursor: pointer;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .exhibit-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(23,195,178,0.15);
-    }
-    .exhibit-img {
-      height: 180px; display: flex; align-items: center; justify-content: center;
-      font-size: 5rem; background: linear-gradient(135deg, rgba(23,195,178,0.15), rgba(10,35,66,0.8));
-    }
+    .exhibits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .exhibit-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(23,195,178,0.15); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+    .exhibit-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(23,195,178,0.15); }
+    .exhibit-img { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 5rem; background: linear-gradient(135deg, rgba(23,195,178,0.15), rgba(10,35,66,0.8)); }
     .exhibit-body { padding: 1.2rem 1.4rem 1.4rem; }
-    .exhibit-name {
-      font-family: 'Playfair Display', serif; font-size: 1.15rem;
-      font-weight: 700; margin-bottom: 0.4rem;
-    }
+    .exhibit-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; }
     .exhibit-desc { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; margin-bottom: 1rem; }
-    .exhibit-tag {
-      display: inline-block; font-size: 0.72rem; padding: 0.25rem 0.7rem;
-      border-radius: 50px; background: rgba(23,195,178,0.15); color: var(--aqua);
-      letter-spacing: 0.05em;
-    }
-    .learn-btn {
-      float: right; font-size: 0.82rem; color: var(--aqua);
-      background: none; border: none; cursor: pointer;
-      text-decoration: underline;
-    }
+    .exhibit-tag { display: inline-block; font-size: 0.72rem; padding: 0.25rem 0.7rem; border-radius: 50px; background: rgba(23,195,178,0.15); color: var(--aqua); letter-spacing: 0.05em; }
+    .learn-btn { float: right; font-size: 0.82rem; color: var(--aqua); background: none; border: none; cursor: pointer; text-decoration: underline; }
     .learn-btn:hover { color: var(--foam); }
 
     /* ─── TICKETS ─── */
     #tickets { background: var(--deep); }
-    .tickets-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.5rem;
-    }
-    .ticket-card {
-      border-radius: 20px; padding: 2rem; position: relative;
-      overflow: hidden; cursor: pointer; transition: transform 0.3s;
-    }
+    .tickets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+    .ticket-card { border-radius: 20px; padding: 2rem; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.3s; }
     .ticket-card:hover { transform: scale(1.03); }
     .ticket-card.basic { background: linear-gradient(135deg, #1a3a5c, #0e2a45); border: 1px solid rgba(255,255,255,0.1); }
     .ticket-card.premium { background: linear-gradient(135deg, #0e6e6d, #0a4d4c); border: 1px solid var(--aqua); }
     .ticket-card.family { background: linear-gradient(135deg, #8B3A52, #5c1a2e); border: 1px solid #ff6b9d; }
-    .ticket-badge {
-      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
-      background: rgba(255,255,255,0.15); padding: 0.2rem 0.6rem;
-      border-radius: 50px; margin-bottom: 1rem; display: inline-block;
-    }
-    .ticket-price {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.8rem; font-weight: 900; line-height: 1;
-      margin-bottom: 0.3rem;
-    }
+    .ticket-badge { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; background: rgba(255,255,255,0.15); padding: 0.2rem 0.6rem; border-radius: 50px; margin-bottom: 1rem; display: inline-block; }
+    .ticket-price { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; line-height: 1; margin-bottom: 0.3rem; }
     .ticket-per { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; }
     .ticket-features { list-style: none; margin-bottom: 1.5rem; }
     .ticket-features li { font-size: 0.88rem; padding: 0.35rem 0; color: rgba(255,255,255,0.85); }
     .ticket-features li::before { content: "✓ "; color: var(--aqua); }
-    .ticket-btn {
-      width: 100%; padding: 0.75rem; border-radius: 50px;
-      font-size: 0.9rem; font-weight: 500; cursor: pointer;
-      border: none; transition: all 0.3s;
-    }
+    .ticket-btn { width: 100%; padding: 0.75rem; border-radius: 50px; font-size: 0.9rem; font-weight: 500; cursor: pointer; border: none; transition: all 0.3s; }
     .basic .ticket-btn { background: rgba(255,255,255,0.12); color: var(--white); }
     .basic .ticket-btn:hover { background: rgba(255,255,255,0.22); }
     .premium .ticket-btn { background: var(--aqua); color: var(--deep); }
@@ -241,40 +115,20 @@
     /* ─── SCHEDULE ─── */
     #schedule { background: var(--ocean); }
     .schedule-table-wrap { overflow-x: auto; }
-    table {
-      width: 100%; border-collapse: collapse;
-      font-size: 0.92rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
     thead tr { background: rgba(23,195,178,0.15); }
-    th {
-      padding: 1rem 1.2rem; text-align: left;
-      color: var(--aqua); letter-spacing: 0.05em;
-      font-size: 0.8rem; text-transform: uppercase;
-    }
+    th { padding: 1rem 1.2rem; text-align: left; color: var(--aqua); letter-spacing: 0.05em; font-size: 0.8rem; text-transform: uppercase; }
     td { padding: 1rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
     tr:hover { background: rgba(23,195,178,0.06); }
-    .badge {
-      display: inline-block; font-size: 0.72rem; padding: 0.2rem 0.6rem;
-      border-radius: 50px; font-weight: 500;
-    }
+    .badge { display: inline-block; font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 50px; font-weight: 500; }
     .badge-daily  { background: rgba(23,195,178,0.2); color: var(--aqua); }
     .badge-weekly { background: rgba(244,208,63,0.2); color: var(--gold); }
     .badge-special{ background: rgba(255,107,107,0.2); color: var(--coral); }
 
     /* ─── GALLERY ─── */
     #gallery { background: var(--deep); }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: auto;
-      gap: 1rem;
-    }
-    .gallery-item {
-      border-radius: 12px; overflow: hidden; cursor: pointer;
-      transition: transform 0.3s, opacity 0.3s;
-      display: flex; align-items: center; justify-content: center;
-      font-size: clamp(3rem, 6vw, 5rem);
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto; gap: 1rem; }
+    .gallery-item { border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.3s, opacity 0.3s; display: flex; align-items: center; justify-content: center; font-size: clamp(3rem, 6vw, 5rem); }
     .gallery-item:hover { transform: scale(1.04); opacity: 0.9; }
     .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
     .gallery-item:nth-child(5) { grid-column: span 2; }
@@ -288,14 +142,9 @@
 
     /* ─── CONTACT FORM ─── */
     #contact { background: var(--ocean); }
-    .contact-wrap {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
-      align-items: start;
-    }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
     .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1.2rem; }
-    .contact-detail {
-      display: flex; gap: 1rem; margin-bottom: 1.2rem; align-items: flex-start;
-    }
+    .contact-detail { display: flex; gap: 1rem; margin-bottom: 1.2rem; align-items: flex-start; }
     .contact-icon { font-size: 1.4rem; margin-top: 0.1rem; }
     .contact-text p:first-child { font-weight: 500; margin-bottom: 0.2rem; }
     .contact-text p:last-child { font-size: 0.88rem; color: var(--text-light); }
@@ -308,83 +157,78 @@
       border: 1px solid rgba(23,195,178,0.2);
       border-radius: 10px; padding: 0.8rem 1rem;
       color: var(--white); font-family: 'DM Sans', sans-serif;
-      font-size: 0.9rem; outline: none;
-      transition: border-color 0.3s;
+      font-size: 0.9rem; outline: none; transition: border-color 0.3s;
     }
     input:focus, textarea:focus, select:focus { border-color: var(--aqua); }
     textarea { resize: vertical; min-height: 120px; }
     select option { background: var(--ocean); }
+
+    /* ── Submit button states ── */
     .submit-btn {
       background: var(--aqua); color: var(--deep);
       padding: 0.9rem 2rem; border-radius: 50px;
       font-size: 1rem; font-weight: 500; cursor: pointer;
       border: none; align-self: flex-start; transition: all 0.3s;
+      display: flex; align-items: center; gap: 0.5rem;
     }
-    .submit-btn:hover { background: var(--foam); transform: translateY(-2px); }
+    .submit-btn:hover:not(:disabled) { background: var(--foam); transform: translateY(-2px); }
+    .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(6,21,40,0.3);
+      border-top-color: var(--deep);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     .form-success {
       display: none; background: rgba(23,195,178,0.15);
       border: 1px solid var(--aqua); border-radius: 10px;
       padding: 1rem 1.2rem; color: var(--aqua); font-size: 0.9rem;
     }
+    .form-error {
+      display: none; background: rgba(255,107,107,0.15);
+      border: 1px solid var(--coral); border-radius: 10px;
+      padding: 1rem 1.2rem; color: var(--coral); font-size: 0.9rem;
+    }
+
+    /* Formspree endpoint notice */
+    .formspree-notice {
+      background: rgba(244,208,63,0.1); border: 1px solid rgba(244,208,63,0.4);
+      border-radius: 10px; padding: 0.8rem 1rem;
+      font-size: 0.82rem; color: var(--gold); line-height: 1.5;
+    }
+    .formspree-notice code {
+      background: rgba(244,208,63,0.15); padding: 0.1rem 0.4rem;
+      border-radius: 4px; font-family: monospace;
+    }
 
     /* ─── NEWSLETTER ─── */
-    #newsletter {
-      background: linear-gradient(135deg, var(--teal), var(--ocean));
-      text-align: center; padding: 4rem 5%;
-    }
+    #newsletter { background: linear-gradient(135deg, var(--teal), var(--ocean)); text-align: center; padding: 4rem 5%; }
     .nl-title { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.8rem; }
     .nl-sub { color: var(--foam); margin-bottom: 2rem; font-size: 0.95rem; }
     .nl-form { display: flex; gap: 0.8rem; max-width: 480px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
-    .nl-input {
-      flex: 1; min-width: 220px;
-      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 50px; padding: 0.8rem 1.4rem;
-      color: var(--white); font-size: 0.9rem; outline: none;
-    }
+    .nl-input { flex: 1; min-width: 220px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 0.8rem 1.4rem; color: var(--white); font-size: 0.9rem; outline: none; }
     .nl-input::placeholder { color: rgba(255,255,255,0.6); }
-    .nl-btn {
-      background: var(--gold); color: var(--ocean);
-      border: none; border-radius: 50px; padding: 0.8rem 1.6rem;
-      font-weight: 600; cursor: pointer; transition: all 0.3s;
-    }
+    .nl-btn { background: var(--gold); color: var(--ocean); border: none; border-radius: 50px; padding: 0.8rem 1.6rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
     .nl-btn:hover { background: #f9e36d; }
 
     /* ─── MODAL ─── */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0; z-index: 1000;
-      background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
-      align-items: center; justify-content: center;
-    }
+    .modal-overlay { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px); align-items: center; justify-content: center; }
     .modal-overlay.open { display: flex; }
-    .modal {
-      background: var(--ocean); border: 1px solid rgba(23,195,178,0.2);
-      border-radius: 20px; padding: 2.5rem; max-width: 480px; width: 90%;
-      position: relative;
-    }
-    .modal-close {
-      position: absolute; top: 1rem; right: 1rem;
-      background: none; border: none; color: var(--text-light);
-      font-size: 1.4rem; cursor: pointer;
-    }
+    .modal { background: var(--ocean); border: 1px solid rgba(23,195,178,0.2); border-radius: 20px; padding: 2.5rem; max-width: 480px; width: 90%; position: relative; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text-light); font-size: 1.4rem; cursor: pointer; }
     .modal h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
     .modal p { color: var(--text-light); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
     .modal-icon { font-size: 3.5rem; margin-bottom: 1rem; }
 
     /* ─── FOOTER ─── */
-    footer {
-      background: var(--deep); border-top: 1px solid rgba(23,195,178,0.1);
-      padding: 3rem 5% 2rem;
-    }
-    .footer-top {
-      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 3rem; margin-bottom: 2.5rem;
-    }
-    .footer-brand { }
-    .footer-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem; font-weight: 900; color: var(--aqua);
-      text-decoration: none; margin-bottom: 0.8rem; display: block;
-    }
+    footer { background: var(--deep); border-top: 1px solid rgba(23,195,178,0.1); padding: 3rem 5% 2rem; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--aqua); text-decoration: none; margin-bottom: 0.8rem; display: block; }
     .footer-logo span { color: var(--gold); }
     .footer-desc { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; max-width: 260px; }
     .footer-col h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--aqua); margin-bottom: 1rem; }
@@ -392,22 +236,10 @@
     .footer-col li { margin-bottom: 0.6rem; }
     .footer-col a { color: var(--text-light); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
     .footer-col a:hover { color: var(--white); }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.07);
-      padding-top: 1.5rem; display: flex;
-      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
-      font-size: 0.82rem; color: rgba(255,255,255,0.4);
-    }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem; color: rgba(255,255,255,0.4); }
 
     /* ─── SCROLL FAB ─── */
-    #fab {
-      position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
-      background: var(--aqua); color: var(--deep);
-      border: none; border-radius: 50px; padding: 0.7rem 1.3rem;
-      font-size: 0.85rem; font-weight: 600; cursor: pointer;
-      box-shadow: 0 6px 24px rgba(23,195,178,0.4);
-      transition: all 0.3s; display: none;
-    }
+    #fab { position: fixed; bottom: 2rem; right: 2rem; z-index: 900; background: var(--aqua); color: var(--deep); border: none; border-radius: 50px; padding: 0.7rem 1.3rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; box-shadow: 0 6px 24px rgba(23,195,178,0.4); transition: all 0.3s; display: none; }
     #fab:hover { background: var(--foam); }
 
     /* ─── RESPONSIVE ─── */
@@ -577,71 +409,17 @@
   <div class="schedule-table-wrap">
     <table>
       <thead>
-        <tr>
-          <th>Event</th>
-          <th>Location</th>
-          <th>Time</th>
-          <th>Duration</th>
-          <th>Type</th>
-        </tr>
+        <tr><th>Event</th><th>Location</th><th>Time</th><th>Duration</th><th>Type</th></tr>
       </thead>
       <tbody>
-        <tr>
-          <td>Shark Feeding Show</td>
-          <td>Shark Lagoon</td>
-          <td>10:00 AM</td>
-          <td>30 min</td>
-          <td><span class="badge badge-daily">Daily</span></td>
-        </tr>
-        <tr>
-          <td>Penguin Parade</td>
-          <td>Penguin Cove</td>
-          <td>11:30 AM</td>
-          <td>20 min</td>
-          <td><span class="badge badge-daily">Daily</span></td>
-        </tr>
-        <tr>
-          <td>Coral Reef Talk</td>
-          <td>Living Reef Stage</td>
-          <td>12:00 PM</td>
-          <td>45 min</td>
-          <td><span class="badge badge-weekly">Weekends</span></td>
-        </tr>
-        <tr>
-          <td>Stingray Feeding</td>
-          <td>Ray Bay</td>
-          <td>1:30 PM</td>
-          <td>20 min</td>
-          <td><span class="badge badge-daily">Daily</span></td>
-        </tr>
-        <tr>
-          <td>Octopus Intelligence Demo</td>
-          <td>Octopus Den</td>
-          <td>2:30 PM</td>
-          <td>30 min</td>
-          <td><span class="badge badge-weekly">Weekends</span></td>
-        </tr>
-        <tr>
-          <td>Night Dive Experience</td>
-          <td>Shark Lagoon</td>
-          <td>6:00 PM</td>
-          <td>90 min</td>
-          <td><span class="badge badge-special">Special</span></td>
-        </tr>
-        <tr>
-          <td>Kids Marine Biology Class</td>
-          <td>Education Room B</td>
-          <td>3:00 PM</td>
-          <td>60 min</td>
-          <td><span class="badge badge-weekly">Weekends</span></td>
-        </tr>
-        <tr>
-          <td>Jellyfish After Dark</td>
-          <td>Jellyfish Galaxy</td>
-          <td>5:00 PM</td>
-          <td>45 min</td>
-          <td><span class="badge badge-special">Special</span></td>
-        </tr>
+        <tr><td>Shark Feeding Show</td><td>Shark Lagoon</td><td>10:00 AM</td><td>30 min</td><td><span class="badge badge-daily">Daily</span></td></tr>
+        <tr><td>Penguin Parade</td><td>Penguin Cove</td><td>11:30 AM</td><td>20 min</td><td><span class="badge badge-daily">Daily</span></td></tr>
+        <tr><td>Coral Reef Talk</td><td>Living Reef Stage</td><td>12:00 PM</td><td>45 min</td><td><span class="badge badge-weekly">Weekends</span></td></tr>
+        <tr><td>Stingray Feeding</td><td>Ray Bay</td><td>1:30 PM</td><td>20 min</td><td><span class="badge badge-daily">Daily</span></td></tr>
+        <tr><td>Octopus Intelligence Demo</td><td>Octopus Den</td><td>2:30 PM</td><td>30 min</td><td><span class="badge badge-weekly">Weekends</span></td></tr>
+        <tr><td>Night Dive Experience</td><td>Shark Lagoon</td><td>6:00 PM</td><td>90 min</td><td><span class="badge badge-special">Special</span></td></tr>
+        <tr><td>Kids Marine Biology Class</td><td>Education Room B</td><td>3:00 PM</td><td>60 min</td><td><span class="badge badge-weekly">Weekends</span></td></tr>
+        <tr><td>Jellyfish After Dark</td><td>Jellyfish Galaxy</td><td>5:00 PM</td><td>45 min</td><td><span class="badge badge-special">Special</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -653,13 +431,13 @@
   <h2 class="section-title">Life Beneath the Surface</h2>
   <p class="section-sub">A glimpse into the extraordinary world of AquaWorld's residents.</p>
   <div class="gallery-grid">
-    <div class="gallery-item g1" title="Shark Lagoon" onclick="openModal('shark')">🦈</div>
-    <div class="gallery-item g2" title="Sea Turtle" onclick="openModal('reef')">🐢</div>
-    <div class="gallery-item g3" title="Clownfish" onclick="openModal('reef')">🐠</div>
-    <div class="gallery-item g4" title="Jellyfish" onclick="openModal('jelly')">🪼</div>
-    <div class="gallery-item g5" title="Penguin" onclick="openModal('penguin')">🐧</div>
-    <div class="gallery-item g6" title="Octopus" onclick="openModal('octopus')">🐙</div>
-    <div class="gallery-item g7" title="Starfish" onclick="openModal('touch')">⭐</div>
+    <div class="gallery-item g1" onclick="openModal('shark')">🦈</div>
+    <div class="gallery-item g2" onclick="openModal('reef')">🐢</div>
+    <div class="gallery-item g3" onclick="openModal('reef')">🐠</div>
+    <div class="gallery-item g4" onclick="openModal('jelly')">🪼</div>
+    <div class="gallery-item g5" onclick="openModal('penguin')">🐧</div>
+    <div class="gallery-item g6" onclick="openModal('octopus')">🐙</div>
+    <div class="gallery-item g7" onclick="openModal('touch')">⭐</div>
   </div>
 </section>
 
@@ -710,24 +488,40 @@
       </div>
     </div>
 
-    <form id="contactForm" onsubmit="submitForm(event)">
+
+    <form
+      id="contactForm"
+      action="https://formspree.io/f/xlgzvkke"
+      method="POST"
+      onsubmit="handleSubmit(event)"
+    >
+      <!-- Hidden fields for Formspree -->
+      <input type="hidden" name="_subject" value="New AquaWorld Contact Form Submission">
+      <!-- Honeypot spam protection -->
+      <input type="text" name="_gotcha" style="display:none">
+
+      <div class="formspree-notice" id="setupNotice">
+        ⚠️ <strong>Setup needed:</strong> Replace <code>YOUR_FORM_ID</code> in the HTML with your Formspree form ID.
+        Get one free at <strong>formspree.io</strong> — takes 2 minutes.
+      </div>
+
       <div class="form-row">
         <div>
           <label for="fname">First Name</label>
-          <input type="text" id="fname" placeholder="Ali" required/>
+          <input type="text" id="fname" name="first_name" placeholder="Ali" required/>
         </div>
         <div>
           <label for="lname">Last Name</label>
-          <input type="text" id="lname" placeholder="Khan" required/>
+          <input type="text" id="lname" name="last_name" placeholder="Khan" required/>
         </div>
       </div>
       <div>
         <label for="email">Email Address</label>
-        <input type="email" id="email" placeholder="ali@example.com" required/>
+        <input type="email" id="email" name="email" placeholder="ali@example.com" required/>
       </div>
       <div>
         <label for="subject">Subject</label>
-        <select id="subject">
+        <select id="subject" name="subject">
           <option value="">Select a topic…</option>
           <option>General Enquiry</option>
           <option>Group Bookings</option>
@@ -739,10 +533,20 @@
       </div>
       <div>
         <label for="msg">Your Message</label>
-        <textarea id="msg" placeholder="How can we help?" required></textarea>
+        <textarea id="msg" name="message" placeholder="How can we help?" required></textarea>
       </div>
-      <button type="submit" class="submit-btn">Send Message</button>
-      <div class="form-success" id="formSuccess">✅ Thank you! We'll be in touch within 24 hours.</div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span id="btnText">Send Message</span>
+        <span class="spinner" id="btnSpinner"></span>
+      </button>
+
+      <div class="form-success" id="formSuccess">
+        ✅ Message sent! We'll get back to you within 24 hours.
+      </div>
+      <div class="form-error" id="formError">
+        ❌ Something went wrong. Please try again or email us directly at hello@aquaworld.pk
+      </div>
     </form>
   </div>
 </section>
@@ -809,13 +613,7 @@
     const b = document.createElement('div');
     b.className = 'bubble';
     const size = 20 + Math.random() * 80;
-    b.style.cssText = `
-      width:${size}px;height:${size}px;
-      left:${Math.random()*100}%;
-      bottom:-${size}px;
-      animation-duration:${8+Math.random()*18}s;
-      animation-delay:${Math.random()*12}s;
-    `;
+    b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;bottom:-${size}px;animation-duration:${8+Math.random()*18}s;animation-delay:${Math.random()*12}s;`;
     container.appendChild(b);
   }
 
@@ -848,12 +646,53 @@
     document.getElementById('modalOverlay').classList.remove('open');
   }
 
-  /* ── Contact form ── */
-  function submitForm(e) {
+  /* ── Contact form → Formspree ── */
+  async function handleSubmit(e) {
     e.preventDefault();
-    document.getElementById('formSuccess').style.display = 'block';
-    document.getElementById('contactForm').reset();
-    setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 5000);
+
+    const form    = document.getElementById('contactForm');
+    const btn     = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const spinner = document.getElementById('btnSpinner');
+    const success = document.getElementById('formSuccess');
+    const error   = document.getElementById('formError');
+
+    // Loading state
+    btn.disabled = true;
+    btnText.textContent = 'Sending…';
+    spinner.style.display = 'block';
+    success.style.display = 'none';
+    error.style.display   = 'none';
+
+    try {
+      const data = new FormData(form);
+      const res  = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        success.style.display = 'block';
+        form.reset();
+        // Hide setup notice once a real submission works
+        const notice = document.getElementById('setupNotice');
+        if (notice) notice.style.display = 'none';
+      } else {
+        const json = await res.json();
+        // Formspree returns errors array on failure
+        if (json.errors) {
+          error.textContent = '❌ ' + json.errors.map(e => e.message).join(', ');
+        }
+        error.style.display = 'block';
+      }
+    } catch (err) {
+      error.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btnText.textContent = 'Send Message';
+      spinner.style.display = 'none';
+    }
   }
 
   /* ── Newsletter ── */
@@ -863,6 +702,15 @@
     alert('🎉 You\'re subscribed! Welcome to the AquaWorld community.');
     document.getElementById('nl-email').value = '';
   }
+
+  /* ── Hide setup notice if form ID already replaced ── */
+  window.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contactForm');
+    if (form && !form.action.includes('YOUR_FORM_ID')) {
+      const notice = document.getElementById('setupNotice');
+      if (notice) notice.style.display = 'none';
+    }
+  });
 </script>
 </body>
 </html>
